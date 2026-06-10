@@ -8,6 +8,11 @@ import { userModel } from "../../database/model/user.model.js";
 
 export const register = async (data) => {
   const { fullName, email, password } = data;
+  if (!fullName || !email || !password) {
+    return BadRequestException({
+      message: "All fields are required",
+    });
+  }
   const isEmailValid = await userModel.findOne({ email });
   if (isEmailValid) {
     return conflictException({ message: "Email already exists" });
